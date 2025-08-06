@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+
+
+
+class Role extends Model
+{
+    
+    use HasFactory;
+
+            //por si no se conecte con las tablas por el nombre en singular
+        protected $table = 'roles';
+
+    protected $fillable = ['name'];
+
+    //Relacion con usuarios
+    public function users(){
+        return $this->hasMany(User::class, 'rol_id');
+    }
+}
